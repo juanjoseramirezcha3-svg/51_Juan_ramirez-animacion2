@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carrera</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(#0a0a0a, #1a1a1a);
+  color: white;
+  text-align: center;
+  font-family: Arial;
+}
+
+.ciudad {
+  position: absolute;
+  bottom: 220px;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to top, #222, #555);
+}
+
+.ciudad::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(
+      to right,
+      #333 0px,
+      #333 40px,
+      #444 40px,
+      #444 80px
+    );
+}
+
+.publico {
+  position: absolute;
+  bottom: 200px;
+  width: 100%;
+  height: 20px;
+  background: repeating-linear-gradient(
+    to right,
+    yellow 0px,
+    yellow 5px,
+    red 5px,
+    red 10px,
+    blue 10px,
+    blue 15px
+  );
+}
+
+.pista {
+  width: 100%;
+  height: 220px;
+  position: absolute;
+  bottom: 0;
+  background: #333;
+  border-top: 5px solid white;
+  overflow: hidden;
+}
+
+.pista::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 200%;
+  height: 5px;
+  background: repeating-linear-gradient(
+    to right,
+    white 0px,
+    white 40px,
+    transparent 40px,
+    transparent 80px
+  );
+  animation: linea 2s linear infinite;
+}
+
+@keyframes linea {
+  from { transform: translateX(0); }
+  to { transform: translateX(-80px); }
+}
+
+.carro {
+  position: absolute;
+  bottom: 50px;
+  left: 0;
+  width: 100px;
+  height: 50px;
+  animation: correr 6s linear infinite;
+}
+
+.cuerpo {
+  width: 100%;
+  height: 30px;
+  background: red;
+  border-radius: 10px;
+}
+
+.cabina {
+  width: 50%;
+  height: 20px;
+  background: darkred;
+  margin: auto;
+  margin-top: -10px;
+  border-radius: 5px;
+}
+
+.rueda {
+  width: 20px;
+  height: 20px;
+  background: black;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 0;
+  animation: girar 0.5s linear infinite;
+}
+
+.rueda1 { left: 10px; }
+.rueda2 { right: 10px; }
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+.carro::before,
+.carro::after {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 10px;
+  width: 10px;
+  height: 10px;
+  background: gray;
+  border-radius: 50%;
+  animation: humo 2s infinite;
+}
+
+.carro::after { animation-delay: 1s; }
+
+@keyframes humo {
+  0% { opacity: 0; transform: translateX(0) scale(1); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-40px) scale(2); }
+}
+
+
+@keyframes correr {
+  0% { left: 0; }
+  100% { left: 100%; }
+}
+
+.explosion {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: orange;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.contador {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  font-size: 20px;
+}
+
+.pista:hover .carro {
+  animation: choque 1s forwards;
+}
+
+.pista:hover .explosion {
+  animation: explotar 0.8s forwards;
+}
+
+@keyframes choque {
+  0% { transform: rotate(0deg); left: 50%; }
+  100% { transform: rotate(90deg) scale(1.2); }
+}
+
+@keyframes explotar {
+  0% { width: 0; height: 0; opacity: 1; }
+  100% {
+    width: 120px;
+    height: 120px;
+    opacity: 0;
+    background: red;
+    transform: translate(-50%, -50%);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1> Carrera</h1>
+
+<div class="contador">Vueltas: <span id="laps">0</span></div>
+
+<div class="ciudad"></div>
+<div class="publico"></div>
+
+<div class="pista" onmouseover="explosionSonido();">
+  <div class="carro" id="carro">
+    <div class="cuerpo"></div>
+    <div class="cabina"></div>
+    <div class="rueda rueda1"></div>
+    <div class="rueda rueda2"></div>
+  </div>
+  <div class="explosion"></div>
+</div>
+
+
+<audio id="boom" src="https://www.soundjay.com/explosion/explosion-01.mp3"></audio>
+
+<script>
+function explosionSonido() {
+  document.getElementById("boom").play();
+}
+
+let laps = 0;
+setInterval(() => {
+  laps++;
+  document.getElementById("laps").textContent = laps;
+}, 6000);
+</script>
+
+</body>
+</html>
